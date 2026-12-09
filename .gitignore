@@ -15,14 +15,13 @@ known_peers.json
 *.key
 /cloud/
 
-/cmd/gateway/
 *.p8
 gateway.yaml
 gateway-data.json
 rendezvous.json
 /plural-star-gateway
 /plural-star-gateway.exe
-gateway
+/gateway
 gateway.exe
 
 .DS_Store

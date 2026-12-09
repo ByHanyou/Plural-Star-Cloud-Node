@@ -92,7 +92,7 @@ node verifies every form listed for a route and accepts the first that matches.
 | Front publish, current | `psgw-front\|peer\|ts\|fronters\|startTime\|name\|primary\|coFront\|coConscious\|readers` (readers comma-joined) | `Plural-Star/src/network/gateway.ts:86` → gateway `/gw/front`; same body accepted by `PUT /cloud/front/{peer_id}` and `POST /cloud/push/event` | `internal/cloud/front_handlers.go:44`, `push_handlers.go:93` |
 | Front publish, previous | `psgw-front\|peer\|ts\|fronters\|startTime\|name` | `gateway.ts:92` (fallback when the gateway rejects the current form) | `front_handlers.go:47`, `push_handlers.go:93` |
 | Front publish, legacy | `psgw-front\|peer\|ts\|fronters\|startTime` | no longer sent | `front_handlers.go:48`, `push_handlers.go:93` |
-| Fronts batch read | `psgw-fronts\|peer\|ts\|peers` (comma-joined, up to 500) | `gateway.ts:118` → gateway `/gw/fronts` | push gateway only (not in this repo) |
+| Fronts batch read | `psgw-fronts\|peer\|ts\|peers` (comma-joined, up to 500) | `gateway.ts:118` → gateway `/gw/fronts` | push gateway only, `cmd/gateway/main.go:659` |
 | Push register, current | `psgw-register\|peer\|ts\|env\|activityToken\|deviceToken\|watch\|pinned` (lists comma-joined) | `gateway.ts:200` → gateway `/gw/register`; same body accepted by `POST /cloud/push/register` | `push_handlers.go:74` |
 | Push register, previous | `psgw-register\|peer\|ts\|env\|activityToken\|watch` | no longer sent | `push_handlers.go:77` |
 | Inbox read | `pscloud-inbox\|peer\|ts` | no app in this family calls `GET /cloud/inbox` today | `inbox_handlers.go:14` |
